@@ -1,0 +1,31 @@
+{% extends 'index.html' %}
+
+{% block content %}
+<!--
+<form class="formnp" method="POST">
+    <h1>Registrar un nuevo producto</h1>
+    {% csrf_token %}
+    {{form.as_p}}
+    <button>
+        Guardar
+    </button>
+</form> -->
+    <form action="/crear_producto/" class="form" id="form1" method="POST">
+        <h1>Registrar un nuevo producto</h1>
+        {% csrf_token %}
+        <p class="name">
+            <input name="nombre" type="text" class="validate[required,custom[onlyLetter],length[0,100]] feedback-input" placeholder="Nombre del Producto" id="nombre" required/>
+        </p>
+        <p class="precio">
+            <input name="precio" type="text" class="validate[required,custom[email]] feedback-input" id="precio" placeholder="Precio" />
+        </p>
+        <p class="text">
+            <textarea name="descripcion" class="validate[required,length[6,300]] feedback-input" id="descripcion" placeholder="Descripción"></textarea>
+        </p>
+        <div class="submit">
+            <input type="submit" value="Guardar" id="button-blue"/>
+            <div class="ease"></div>
+        </div>
+    </form>
+
+{% endblock %}

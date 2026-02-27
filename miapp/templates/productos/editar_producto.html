@@ -1,0 +1,41 @@
+{% extends 'index.html' %}
+
+{% block content %}
+<!--
+<form action="/actualizar/" class="formap" method="POST">
+    <h1>Actualizar el producto</h1>
+    {% csrf_token %}
+    <div>
+        <label for="">Nombre del Producto: </label><input type="text" id="nombre" name="nombre" value="{{producto.nombre}}" class="form-control" minlength="6" maxlength="50" required>
+    </div>
+    <div>
+        <label for="">Precio del Producto: </label><input type="int" id="precio" name="precio" value="{{producto.precio}}" class="form-control" minlength="2" maxlength="5" required>
+    </div>
+    <div>
+        <label for="">Descripción del Producto: </label><input type="text" id="descripcion" name="descripcion" value="{{producto.descripcion}}" class="form-control" minlength="10" maxlength="100" required>
+    </div>
+    
+    <button>
+        Guardar
+    </button>
+</form> -->
+
+<form action="/actualizar/" class="form" id="form1" method="POST">
+        <h1>Actualizar producto</h1>
+        {% csrf_token %}
+        <p class="name">
+            <label class="np" for="">Nombre:</label><input name="nombre" type="text" class="validate[required,custom[onlyLetter],length[0,100]] feedback-input" id="nombre" value="{{producto.nombre}}" required/>
+        </p>
+        <p class="precio">
+            <label for="">Precio: </label><input name="precio" type="text" class="validate[required,custom[email]] feedback-input" id="precio" value="{{producto.precio}}"" />
+        </p>
+        <p class="text">
+            <label for="descripcion">Descripción: </label><textarea name="descripcion" class="validate[required,length[6,300]] feedback-input" id="descripcion" value="{{producto.descripcion}}"></textarea>
+        </p>
+        <div class="submit">
+            <input type="submit" value="Guardar" id="button-blue"/>
+            <div class="ease"></div>
+        </div>
+    </form>
+
+{% endblock %}

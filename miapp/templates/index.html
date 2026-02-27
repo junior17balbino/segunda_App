@@ -1,0 +1,48 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El pendejaso</title>
+    <link rel="stylesheet" href="{% static 'styles/main.css' %}">
+    {% load static %}
+    <style>
+            /* CSS para aplicar la imagen de fondo */
+            body {
+                /* 1. Referencia la ruta de la imagen usando la etiqueta static */
+                background-image: url("{% static 'chido.jpg' %}");
+                
+                /* 2. Propiedades de estilo para que la imagen se vea bien */
+                background-size: cover;          /* Asegura que la imagen cubra todo el fondo */
+                background-repeat: no-repeat;    /* Evita que la imagen se repita */
+                background-attachment: fixed;    /* Fija la imagen al fondo, no se mueve al hacer scroll */
+                
+            }
+        </style>
+
+</head>
+<header>
+    <div class="navbar">
+        <h1 class="logo"></h1>
+
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/productos">Productos App</a></li>
+                <li><a href="/nuevo_producto">Nuevo Producto</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+<body>  
+<h1 class="productos">Productos Hijo de Puta!</h1>
+<main class="container">
+    {% block content %}
+    {% endblock %}
+</main>
+        
+</body>
+</html>

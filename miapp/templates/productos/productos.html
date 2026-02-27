@@ -1,0 +1,23 @@
+{% extends 'index.html' %}
+
+{% block content %}
+
+{% for producto in productos %}
+
+<div class="cards">
+        <p>{{producto.nombre}}</p>
+        <p><span>Precio: $ </span>{{producto.precio}}</p>
+        <p><span>Descripción: </span>{{producto.descripcion}}</p>
+        <div>
+                <a class="btnedi" href="{% url 'editar_producto' producto.id %}"><button class="edi">
+                Editar
+                </a></button>
+                <a class="btneli" href="{% url 'eliminar_producto' producto.id %}"><button class="eli">
+                Eliminar
+                </a></button>
+        </div>
+</div>
+
+{% endfor %}
+
+{% endblock %}
